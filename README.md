@@ -1,82 +1,123 @@
-## Software Developer Fullstack Test "To Do List APP"
+# TodoList App
 
-Implement an application that allows for our registered users the management of a "To Do List.", with the following features:
+A TODO list application built with **React** (frontend) and **Node.js/Express** (backend) with **PostgreSQL** as the database.
 
-* We need a Login with Registration form support.
-* The user can create tasks with a title and a description.
-* The due date of the task will be suggested.
-* The user can change the status of tasks from:
-  * pending to in progress.
-  * in progress to complete.
-  * pending to complete.
-* The user can filter tasks by status.
-* The user can sort tasks by custom order and due date.
-* The user can delete tasks.
-* The database MUST BE created using a migration CLI for [example](https://laravel.com/docs/12.x/migrations).
-* The frontend SHOULD BE written in Vue + Vuetify or React + MUI.
-* You MAY use full stack frameworks like [Laravel](https://laravel.com/) or [AdonisJS](https://adonisjs.com/).
-* The UI/UX of the application is at your free will, but it MUST BE mobile first and responsive design.
 
-### Data Model
+- **Frontend**: React with TypeScript, MUI, React Router
+- **Backend**: Node.js, Express, TypeScript, Sequelize
+- **Database**: PostgreSQL
+- **Authentication**: JWT
 
-Each task MUST have the following attributes:
+## Quick Start with Docker
 
-* **id** (auto-generated)
-* **uuid** (v4 implementation)
-* **title**
-* **description**
-* **due_date**
-* **order**
-* **status** (pending, in progress, or complete)
-* **created_at**
-* **updated_at**
+After configuring environment variables:
 
-> Other attributes MAY BE added at your discretion.
+**Backend** (`backend/.env`):
+```env
+# Database
+DB_HOST=db
+DB_PORT=5432
+DB_NAME=todolist_db
+DB_USER=postgres
+DB_PASS=password123
 
-### The Backend API to manage the tasks SHOULD look something like this:
+# Server
+PORT=3000
 
-* **GET /tasks**: Retrieve the list of tasks and may.
-* **GET /tasks/{uuid}**: Retrieve a specific task by its ID.
-* **POST /tasks**: Create a new task.
-* **PUT /tasks/{uuid}**: Update an existing task.
-* **DELETE /tasks/{uuid}**: Delete a task by its ID.
-
-## Technical Requirements
-
-* You MUST provide a **Dockerfile** for the production environment.
-* You MUST provide a **docker-compose.yml** file for the local development environment.
-* You MUST provide a **.env.example** with all the variables with default values for local development.
-* You MUST provide a **README** file with the instructions for setting up and running the application in the local development environment.
-* Please review this hello world, for example.
-
-## Final concerns
-
-This project MUST BE completed using the provided repository as a response to the test. This is a single monolith repository, we expect a pull request with the code that solves this problem.
-
-In case you use microservices architecture, you MAY use multiple Dockerfile and docker-compose files, and you MUST add an openapi.yml file with the API specification.
-
-When delivering the code, please keep in mind the following practices:
-
-* You MUST create a new branch named `feature/{first-name}-{last-name}-task-list`.
-* You MUST assign a pull request from your new branch to the original project.
-* Update this **README** to include the instructions for setting up and running the application.
-* The code must be written in English.
-
-One again the solution MUST BE provided in a single repository, no other repositories will be assessed.
-
-## Installation and Execution (example)
-
-1º First, create a .env file
-```bash
-  cp .env.example .env
-```
-2º Then raise all the services using the docker-compose file
-```bash
-  docker compose up -d
-```
-3º Finally, test the app
-```bash
-  curl http://localhost:8080
+# JWT
+JWT_SECRET=your-secret
 ```
 
-> Make sure the ports used in the docker-compose file are available, you MAY use the .env variables to change the values
+**Frontend** (`frontend/.env`):
+```env
+VITE_API_BASE_URL=http://localhost:3000
+```
+Run Docker Compose:
+
+```bash
+# From the backend folder
+cd backend
+docker-compose up -d
+
+# From the frontend folder
+cd ../frontend
+docker-compose up -d
+```
+
+### Access the application
+
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3000
+- **Database**: localhost:5432
+
+## 🛠️ Local Development
+
+### Backend
+
+#### 1. Navigate to the backend folder
+```bash
+cd backend
+```
+
+#### 2. Install dependencies
+```bash
+npm install
+```
+
+#### 3. Configure environment variables
+Create a `.env` file in the `backend` folder:
+
+#### 4. Setup database
+Create the database in PostgreSQL
+
+##### Run migrations
+```bash
+npm run db:migrate
+```
+
+#### 5. Run in development mode
+
+```bash
+npm run dev
+```
+
+The server will be available at: http://localhost:3000
+
+#### Available scripts:
+- `npm run dev` - Run in development mode with hot reload
+- `npm run build` - Compile TypeScript
+- `npm start` - Run in production mode
+- `npm run db:migrate` - Run database migrations
+- `npm run db:migrate:undo` - Undo last migration
+
+### Frontend
+
+#### 1. Navigate to the frontend folder
+```bash
+cd frontend
+```
+
+#### 2. Install dependencies
+```bash
+npm install
+```
+
+#### 3. Configure environment variables
+Create a `.env` file in the `frontend` folder
+
+#### 4. Run in development mode
+```bash
+npm run dev
+```
+
+The application will be available at: http://localhost:5173
+
+#### Available scripts:
+- `npm run dev` - Run in development mode
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run linter
+
+## 📚 API Endpoints
+
+For detailed API endpoints and schemas, see the [OpenAPI specification](backend/docs/openapi.yaml).
